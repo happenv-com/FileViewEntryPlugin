@@ -39,6 +39,8 @@ class FileViewEntry extends Entry
 
     protected int|string|Closure|null $previewHeight = null;
 
+    protected int|Closure $textPreviewLimit = 102400;
+
     protected string|Closure|null $diskName = null;
 
     protected int|Closure|null $gridColumns = null;
@@ -129,6 +131,16 @@ class FileViewEntry extends Entry
     public function previewHeight(int|string|Closure|null $height): static
     {
         $this->previewHeight = $height;
+
+        return $this;
+    }
+
+    /**
+     * The most bytes of a text file that the preview reads.
+     */
+    public function textPreviewLimit(int|Closure $bytes): static
+    {
+        $this->textPreviewLimit = $bytes;
 
         return $this;
     }
@@ -238,6 +250,11 @@ class FileViewEntry extends Entry
         return $height;
     }
 
+    public function getTextPreviewLimit(): int
+    {
+        return max(0, (int) $this->evaluate($this->textPreviewLimit));
+    }
+
     public function getDiskName(): string
     {
         $name = $this->evaluate($this->diskName);
@@ -331,6 +348,39 @@ class FileViewEntry extends Entry
         $type = $this->getFileType($path);
 
         return in_array($type, ['image', 'video', 'audio', 'pdf', 'text']);
+    }
+
+    /**
+     * The start of a text file, up to `textPreviewLimit()`. The preview is rendered with the page,
+     * so the size of a file must not decide how much memory the page needs.
+     */
+    public function getTextPreview(string $path): string
+    {
+        $limit = $this->getTextPreviewLimit();
+        $stream = null;
+
+        try {
+            $disk = Storage::disk($this->getDiskName());
+
+            if (! $disk->exists($path)) {
+                return '';
+            }
+
+            $stream = $disk->readStream($path);
+            $content = is_resource($stream) ? (string) stream_get_contents($stream, $limit + 1) : '';
+        } catch (\Exception $e) {
+            return 'Unable to read file content.';
+        } finally {
+            if (is_resource($stream)) {
+                fclose($stream);
+            }
+        }
+
+        if (strlen($content) <= $limit) {
+            return $content;
+        }
+
+        return mb_strcut($content, 0, $limit, 'UTF-8')."\n…";
     }
 
     /**
