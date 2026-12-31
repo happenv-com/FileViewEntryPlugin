@@ -102,6 +102,7 @@ FileViewEntry::make('documents')
 | `loadingSkeleton(bool $enabled)`     | Show loading skeleton (default: false)  |
 | `copyable(bool $enabled)`            | Add copy link button (default: false)   |
 | `textPreviewLimit(int $bytes)`       | Max bytes of a text file to preview (default: 102400) |
+| `maxTextPreviews(int $count)`        | Max text files of one entry with a preview (default: 20) |
 | `customIcons(array $icons)`          | Custom icons for file types/extensions  |
 | `disk(string $disk)`                 | Storage disk name                       |
 | `downloadable(bool $enabled)`        | Show download button                    |

@@ -41,6 +41,8 @@ class FileViewEntry extends Entry
 
     protected int|Closure $textPreviewLimit = 102400;
 
+    protected int|Closure $maxTextPreviews = 20;
+
     protected string|Closure|null $diskName = null;
 
     protected int|Closure|null $gridColumns = null;
@@ -141,6 +143,16 @@ class FileViewEntry extends Entry
     public function textPreviewLimit(int|Closure $bytes): static
     {
         $this->textPreviewLimit = $bytes;
+
+        return $this;
+    }
+
+    /**
+     * The most text files of one entry that get a preview. The rest can still be opened.
+     */
+    public function maxTextPreviews(int|Closure $count): static
+    {
+        $this->maxTextPreviews = $count;
 
         return $this;
     }
@@ -253,6 +265,11 @@ class FileViewEntry extends Entry
     public function getTextPreviewLimit(): int
     {
         return max(0, (int) $this->evaluate($this->textPreviewLimit));
+    }
+
+    public function getMaxTextPreviews(): int
+    {
+        return max(0, (int) $this->evaluate($this->maxTextPreviews));
     }
 
     public function getDiskName(): string

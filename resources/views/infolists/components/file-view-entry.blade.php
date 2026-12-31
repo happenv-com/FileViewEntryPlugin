@@ -19,6 +19,7 @@
         $titleKey = $getTitleKey();
         $pathKey = $getPathKey();
         $dateKey = $getDateKey();
+        $remainingTextPreviews = $getMaxTextPreviews();
         
         // Handle different input types
         if ($state instanceof \Illuminate\Support\Collection) {
@@ -127,6 +128,8 @@
                         $fileExtension = $filePath ? strtolower(pathinfo($filePath, PATHINFO_EXTENSION)) : null;
                         $fileIcon = $getFileIcon($fileType, $fileExtension);
                         $canPreview = $filePath ? $canPreviewInBrowser($filePath) : false;
+                        // Text is read into the page itself, so only the first files get a preview.
+                        $previewType = $fileType === 'text' && $remainingTextPreviews-- <= 0 ? 'other' : $fileType;
                         $fileSize = ($showFileSize && $filePath) ? $getFileSize($filePath) : null;
                         $modalId = 'file-preview-modal-' . $entry->getName() . '-' . $index;
                         
@@ -223,7 +226,7 @@
                                             {{-- Content --}}
                                             <div class="px-4 py-5 sm:p-6">
                                                 <div class="w-full rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700" style="max-height: 60vh;">
-                                                    @switch($fileType)
+                                                    @switch($previewType)
                                                         @case('image')
                                                             <img 
                                                                 src="{{ $fileUrl }}" 
@@ -431,7 +434,7 @@
                                             {{-- Content --}}
                                             <div class="px-4 py-5 sm:p-6">
                                                 <div class="w-full rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700" style="max-height: 60vh;">
-                                                    @switch($fileType)
+                                                    @switch($previewType)
                                                         @case('image')
                                                             <img 
                                                                 src="{{ $fileUrl }}" 
@@ -594,7 +597,7 @@
                                     
                                     {{-- Content --}}
                                     <div class="w-full">
-                                        @switch($fileType)
+                                        @switch($previewType)
                                             @case('image')
                                                 <img 
                                                     src="{{ $fileUrl }}" 
@@ -710,7 +713,7 @@
                                                     {{-- Content --}}
                                                     <div class="px-4 py-5 sm:p-6">
                                                         <div class="w-full rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700" style="max-height: 60vh;">
-                                                            @switch($fileType)
+                                                            @switch($previewType)
                                                                 @case('image')
                                                                     <img 
                                                                         src="{{ $fileUrl }}" 
