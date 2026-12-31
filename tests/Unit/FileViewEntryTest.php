@@ -2,6 +2,7 @@
 
 use Filament\Support\Icons\Heroicon;
 use gheith3\FileViewEntryPlugin\Infolists\Components\FileViewEntry;
+use Illuminate\Support\Facades\Storage;
 
 it('can create file view entry', function () {
     $entry = FileViewEntry::make('file_path');
@@ -306,4 +307,38 @@ it('extension takes precedence over file type for custom icons', function () {
     // jpg is an image, but custom icon for jpg extension should take precedence
     expect($entry->getFileIcon('image', 'jpg'))->toBe('heroicon-o-sparkles')
         ->and($entry->getFileIcon('image', 'png'))->toBe('heroicon-o-camera');
+});
+
+it('returns http and https file URLs unchanged', function (string $url) {
+    expect(FileViewEntry::make('files')->getFileUrl($url))->toBe($url);
+})->with([
+    'http://example.test/document.pdf',
+    'https://example.test/document.pdf?signature=abc',
+    'HTTPS://example.test/document.pdf',
+]);
+
+it('returns no URL for a file path with a scheme other than http and https', function (string $url) {
+    expect(FileViewEntry::make('files')->getFileUrl($url))->toBeNull();
+})->with([
+    'javascript://example.test/document.pdf',
+    'JavaScript://example.test/document.pdf',
+    'data://example.test/document.pdf',
+    'ftp://example.test/document.pdf',
+]);
+
+it('checks the scheme of the URL that the disk returns', function (string $url) {
+    Storage::shouldReceive('disk->temporaryUrl')->andReturn($url);
+
+    expect(FileViewEntry::make('files')->disk('remote')->getFileUrl('document.pdf'))->toBeNull();
+})->with([
+    'javascript:document.pdf',
+    ' javascript:document.pdf',
+    "java\nscript:document.pdf",
+]);
+
+it('keeps relative URLs that the disk returns', function () {
+    Storage::shouldReceive('disk->temporaryUrl')->andReturn('/storage/documents/a:b.pdf');
+
+    expect(FileViewEntry::make('files')->disk('remote')->getFileUrl('documents/a:b.pdf'))
+        ->toBe('/storage/documents/a:b.pdf');
 });

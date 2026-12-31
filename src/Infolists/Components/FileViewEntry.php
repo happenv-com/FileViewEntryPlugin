@@ -275,6 +275,13 @@ class FileViewEntry extends Entry
 
     public function getFileUrl(string $path): ?string
     {
+        $url = $this->resolveFileUrl($path);
+
+        return $url !== null && $this->isWebUrl($url) ? $url : null;
+    }
+
+    protected function resolveFileUrl(string $path): ?string
+    {
         if (filter_var($path, FILTER_VALIDATE_URL) !== false) {
             return $path;
         }
@@ -288,6 +295,21 @@ class FileViewEntry extends Entry
                 return null;
             }
         }
+    }
+
+    /**
+     * The URL ends up in links and iframes, so only http(s) and relative URLs may pass. Whitespace
+     * and control characters are ignored, as browsers do when they look for the scheme.
+     */
+    protected function isWebUrl(string $url): bool
+    {
+        $url = preg_replace('/[\x00-\x20]+/', '', $url);
+
+        if (! preg_match('/^([a-z][a-z0-9+.\-]*):/i', $url, $matches)) {
+            return true;
+        }
+
+        return in_array(strtolower($matches[1]), ['http', 'https'], true);
     }
 
     public function getFileType(string $path): string
