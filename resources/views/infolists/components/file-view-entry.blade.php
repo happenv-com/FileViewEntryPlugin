@@ -265,15 +265,7 @@
                                                         @case('text')
                                                             <div class="w-full p-4 bg-gray-50 dark:bg-gray-800 overflow-auto font-mono text-sm" style="max-height: 60vh;">
                                                                 @php
-                                                                    $disk = \Illuminate\Support\Facades\Storage::disk($getDiskName());
-                                                                    $fileContent = '';
-                                                                    try {
-                                                                        if ($disk->exists($filePath)) {
-                                                                            $fileContent = $disk->get($filePath);
-                                                                        }
-                                                                    } catch (\Exception $e) {
-                                                                        $fileContent = 'Unable to read file content.';
-                                                                    }
+                                                                    $fileContent = $getTextPreview($filePath);
                                                                 @endphp
                                                                 <pre class="whitespace-pre-wrap break-words">{{ $fileContent }}</pre>
                                                             </div>
@@ -480,15 +472,7 @@
                                                         @case('text')
                                                             <div class="w-full p-4 bg-gray-50 dark:bg-gray-800 overflow-auto font-mono text-sm" style="max-height: 60vh;">
                                                                 @php
-                                                                    $disk = \Illuminate\Support\Facades\Storage::disk($getDiskName());
-                                                                    $fileContent = '';
-                                                                    try {
-                                                                        if ($disk->exists($filePath)) {
-                                                                            $fileContent = $disk->get($filePath);
-                                                                        }
-                                                                    } catch (\Exception $e) {
-                                                                        $fileContent = 'Unable to read file content.';
-                                                                    }
+                                                                    $fileContent = $getTextPreview($filePath);
                                                                 @endphp
                                                                 <pre class="whitespace-pre-wrap break-words">{{ $fileContent }}</pre>
                                                             </div>
@@ -651,15 +635,7 @@
                                             @case('text')
                                                 <div class="w-full p-4 bg-gray-50 dark:bg-gray-800 overflow-auto font-mono text-sm" style="max-height: {{ $height }};">
                                                     @php
-                                                        $disk = \Illuminate\Support\Facades\Storage::disk($getDiskName());
-                                                        $fileContent = '';
-                                                        try {
-                                                            if ($disk->exists($filePath)) {
-                                                                $fileContent = $disk->get($filePath);
-                                                            }
-                                                        } catch (\Exception $e) {
-                                                            $fileContent = 'Unable to read file content.';
-                                                        }
+                                                        $fileContent = $getTextPreview($filePath);
                                                     @endphp
                                                     <pre class="whitespace-pre-wrap break-words">{{ $fileContent }}</pre>
                                                 </div>
