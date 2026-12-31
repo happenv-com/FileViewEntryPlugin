@@ -302,7 +302,7 @@
                                                     <button
                                                         type="button"
                                                         class="mt-3 inline-flex w-full justify-center rounded-md bg-white dark:bg-gray-800 px-3 py-2 text-sm font-semibold text-gray-900 dark:text-gray-100 shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 sm:mt-0 sm:w-auto"
-                                                        x-on:click="navigator.clipboard.writeText('{{ $fileUrl }}'); $dispatch('notify', { message: 'Link copied!', type: 'success' })"
+                                                        x-on:click="navigator.clipboard.writeText({{ \Illuminate\Support\Js::from($fileUrl) }}); $dispatch('notify', { message: 'Link copied!', type: 'success' })"
                                                     >
                                                         {{ $renderIcon(\Filament\Support\Icons\Heroicon::OutlinedClipboard, \gheith3\FileViewEntryPlugin\View\FileViewEntryIconAlias::ACTIONS_COPY_LINK, 'w-4 h-4 mr-1', \Filament\Support\Enums\IconSize::Small) }}
                                                         @lang('Copy Link')
@@ -562,7 +562,7 @@
                                                         type="button"
                                                         class="text-gray-400 hover:text-primary-500"
                                                         title="@lang('Copy link')"
-                                                        x-on:click="navigator.clipboard.writeText('{{ $fileUrl }}'); $dispatch('notify', { message: 'Link copied!', type: 'success' })"
+                                                        x-on:click="navigator.clipboard.writeText({{ \Illuminate\Support\Js::from($fileUrl) }}); $dispatch('notify', { message: 'Link copied!', type: 'success' })"
                                                     >
                                                         {{ $renderIcon(\Filament\Support\Icons\Heroicon::OutlinedClipboard, \gheith3\FileViewEntryPlugin\View\FileViewEntryIconAlias::ACTIONS_COPY_LINK, 'w-5 h-5', \Filament\Support\Enums\IconSize::Medium) }}
                                                     </button>
@@ -583,7 +583,7 @@
                                                         type="button"
                                                         class="text-gray-400 hover:text-primary-500"
                                                         title="@lang('Copy link')"
-                                                        x-on:click="navigator.clipboard.writeText('{{ $fileUrl }}'); $dispatch('notify', { message: 'Link copied!', type: 'success' })"
+                                                        x-on:click="navigator.clipboard.writeText({{ \Illuminate\Support\Js::from($fileUrl) }}); $dispatch('notify', { message: 'Link copied!', type: 'success' })"
                                                     >
                                                         {{ $renderIcon(\Filament\Support\Icons\Heroicon::OutlinedClipboard, \gheith3\FileViewEntryPlugin\View\FileViewEntryIconAlias::ACTIONS_COPY_LINK, 'w-5 h-5', \Filament\Support\Enums\IconSize::Medium) }}
                                                     </button>
